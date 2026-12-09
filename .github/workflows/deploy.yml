@@ -27,6 +27,9 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
+          # contact form: set a repository variable FORM_ENDPOINT (e.g. your Formspree URL);
+          # without it the form opens the visitor's mail app with the message written
+          VITE_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

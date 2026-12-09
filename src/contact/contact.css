@@ -2,10 +2,15 @@
 
 @font-face { font-family: 'Heavitas'; src: url('/fonts/Heavitas.ttf') format('truetype'); font-display: swap; }
 @font-face { font-family: 'NovaMono'; src: url('/fonts/novamono.ttf') format('truetype'); font-display: swap; }
+/* Google's Nova Mono (OFL, see /fonts/NovaMono-Google-OFL.txt): the wider mono the Figma contact frames use.
+   Only the contact page uses it, so the rest of the site keeps its narrow NovaMono. */
+@font-face { font-family: 'Nova Mono Wide'; src: url('/fonts/NovaMono-Google.ttf') format('truetype'); font-display: swap; }
+.contact-page { --mono-wide: 'Nova Mono Wide', 'NovaMono', monospace; }
+.contact-page .mono { font-family: var(--mono-wide); }
 
 :root {
   --font-hand: 'Baby Doll', 'Itim', cursive;   /* swap to the real Baby Doll file when available */
-  --font-mono: 'NovaMono', monospace;        /* buttons only */
+  --font-mono: 'NovaMono', monospace;
   --orange: #e36547;
   --lime: #aacf51;
   --blue: #2e4c8c;
@@ -15,93 +20,133 @@
 
 /* "Baby Doll" is not available yet: Itim is the stand-in. Put Baby Doll first once the file is in /public/fonts. */
 .hand { font-family: 'Baby Doll', 'Itim', cursive; font-weight: 400; margin: 0; }
-.mono { font-family: 'NovaMono', monospace; }
+.mono { font-family: var(--mono-wide); }
 
-.contact-page { min-height: 100vh; background: var(--blue); display: grid; place-items: start center; padding: 24px 12px; box-sizing: border-box; }
-.contact-wrap { width: 100%; max-width: 1264px; position: relative; overflow: visible; }
+/* the stage is centred both ways, like the 1440 x 1024 Figma frames */
+.contact-page { min-height: 100vh; background: var(--blue); display: grid; place-items: center; padding: 12px; box-sizing: border-box; }
+.contact-wrap { position: relative; overflow: visible; }
 .stage { position: absolute; left: 0; top: 0; transform-origin: top left; }
 .stage-step { position: absolute; inset: 0; }
 
-/* ---- checklist ---- */
-.card { position: absolute; left: 202px; top: 40px; width: 860px; height: 589px; background: var(--orange); border-radius: 14px; z-index: 2; }
-.title { position: absolute; left: 30px; top: 100px; font-size: 35px; color: #fff; }
-.row { position: absolute; left: 20px; width: 330px; height: 44px; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-.box { position: absolute; left: 0; top: 9px; width: 26px; height: 26px; box-sizing: border-box; border: 3px solid var(--blue); border-radius: 3px; transition: background .2s; }
+/* ---- checklist (Contact 1-4) ---- */
+.card { position: absolute; left: 202px; top: 185px; width: 860px; height: 589px; background: var(--orange); border-radius: 20px; z-index: 2; }
+.title { position: absolute; left: 30px; top: 114px; font-size: 35px; line-height: normal; color: #fff; }
+.row { position: absolute; left: 20px; width: 360px; height: 44px; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.box { position: absolute; left: 0; top: 9px; width: 26px; height: 26px; box-sizing: border-box; border: 2px solid var(--blue); transition: background .2s; }
 .row.on .box { background: var(--blue); }
-.tick { position: absolute; left: -3px; top: -3px; width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.label { position: absolute; left: 57px; top: 2px; font-size: 35px; color: #fff; white-space: nowrap; transition: opacity .3s; }
+.tick { position: absolute; left: -2px; top: -2px; width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.label { position: absolute; left: 57px; top: 5px; font-size: 35px; line-height: normal; color: #fff; white-space: nowrap; transition: opacity .3s; }
 .strike { display: inline-block; }
-.strike::after { content: ''; position: absolute; left: 0; right: 0; top: 56%; height: 3px; border-radius: 2px; background: var(--cream); transform: scaleX(0); transform-origin: left; transition: transform .35s ease-out; }
+.strike::after { content: ''; position: absolute; left: 0; right: 0; top: 47%; height: 3px; border-radius: 2px; background: var(--cream); transform: scaleX(0); transform-origin: left; transition: transform .35s ease-out; }
 .row.on .strike { opacity: .7; }
 .row.on .strike::after { transform: scaleX(1); }
 .row:focus-visible { outline: 3px dashed var(--cream); outline-offset: 4px; }
 
-.face { position: absolute; left: 426px; top: 88px; width: 366px; height: 366px; }
-.face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* the face box is the biggest face (405); each state's face sits inside it at its Figma size */
+.face { position: absolute; left: 422.5px; top: 86.5px; width: 405px; height: 405px; pointer-events: none; }
+.face img { position: absolute; object-fit: contain; }
 
-.pill-wrap { position: absolute; left: 77px; top: 500px; }
-.pill { position: relative; font-size: 22px; color: var(--navy); background: var(--lime); border: 0; border-radius: 22px; padding: 12px 28px; cursor: pointer; transition: background .2s; }
+.pill-wrap { position: absolute; left: 77px; top: 508px; }
+.pill { position: relative; font-size: 22px; line-height: normal; color: var(--navy); background: var(--lime); border: 0; border-radius: 22px; padding: 12px 28px; cursor: pointer; transition: background .2s; }
 .pill.hover { background: #bfe063; }
+.pill:focus-visible, .send:focus-visible, .ghost:focus-visible { outline: 3px dashed var(--cream); outline-offset: 3px; }
 
-.popout { position: absolute; left: 442px; top: 600px; width: 380px; height: 230px; background: var(--navy); border-radius: 14px; overflow: hidden; z-index: 1; }
-.popout img { display: block; width: 100%; height: 190px; object-fit: cover; }
-.gif-placeholder { height: 190px; background: var(--lime); color: var(--navy); font-family: 'NovaMono', monospace; font-size: 18px; display: grid; place-content: center; text-align: center; }
-.gif-placeholder small { font-size: 12px; opacity: .7; }
-.popout-caption { font-family: 'NovaMono', monospace; font-size: 16px; color: var(--cream); text-align: center; padding-top: 10px; }
+.popout { position: absolute; left: 442px; top: 744px; width: 380px; height: 230px; background: var(--navy); border-radius: 14px; overflow: hidden; z-index: 1; }
+.popout-caption { font-family: var(--mono-wide); font-size: 16px; color: var(--cream); text-align: center; padding-top: 10px; }
 
-/* ---- form and sent ---- */
-.sticker { position: absolute; left: 0; top: 80px; width: 589px; height: 650px; border-radius: 10px; }
-.form-card { position: absolute; left: 608px; top: 80px; width: 656px; height: 500px; box-sizing: border-box; background: var(--orange); border-radius: 10px; padding: 30px 44px; display: flex; flex-direction: column; gap: 14px; }
-.form-card h2 { font-size: 40px; color: #fff; }
-.chips { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 8px; margin: 2px 0 6px; }
-.chips .small { margin-right: 2px; }
-.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--blue); color: var(--cream); font-family: 'Baby Doll', 'Itim', cursive; font-size: 16px; border-radius: 18px; padding: 5px 11px 5px 9px; }
-.small { font-size: 20px; color: var(--cream); }
-.line { display: flex; align-items: center; gap: 16px; }
-.word { color: var(--navy); font-size: 26px; white-space: nowrap; }
-.form-card input { height: 52px; background: var(--cream); color: var(--navy); border: 0; border-radius: 14px; padding: 0 18px; font-family: 'Baby Doll', 'Itim', cursive; font-size: 22px; outline: none; box-sizing: border-box; }
-.form-card input:focus { box-shadow: 0 0 0 3px var(--navy); }
-.form-card input::placeholder { color: #a8604c; font-family: 'Baby Doll', 'Itim', cursive; font-size: 20px; opacity: 1; }
-.send { display: flex; align-items: center; gap: 10px; font-size: 22px; color: var(--navy); background: var(--lime); border: 0; border-radius: 22px; padding: 12px 28px; cursor: pointer; }
+/* Komo's reaction in the pop-out */
+.discuss { position: relative; height: 190px; background: var(--lime); overflow: hidden; }
+.burst { position: absolute; left: 50%; top: 50%; width: 840px; height: 840px; margin: -420px 0 0 -420px; }
+.discuss-act { position: absolute; inset: 0; }
+.discuss-face { position: absolute; left: 115px; top: 22px; width: 150px; height: 150px; }
+.discuss-face img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bang { position: absolute; font-family: 'Heavitas', 'Archivo Black', sans-serif; font-size: 44px; line-height: 1; color: var(--navy); }
+
+/* ---- form and sent (Contact 5) ---- */
+.sticker-panel { position: absolute; left: 0; top: 155px; width: 589px; height: 650px; background: var(--navy); border-radius: 10px; overflow: hidden; }
+.sticker { position: absolute; cursor: grab; touch-action: none; }
+.sticker-in { position: absolute; inset: 0; }
+.abs { position: absolute; left: 0; top: 0; display: block; max-width: none; pointer-events: none; }
+/* Figma uses Archivo Black; Heavitas stands in until that font is added */
+.st-text { position: absolute; margin: 0; font-family: 'Heavitas', 'Archivo Black', sans-serif; line-height: normal; white-space: nowrap; pointer-events: none; user-select: none; }
+.st-text.hand { font-family: 'Baby Doll', 'Itim', cursive; }
+.st-text.mono { font-family: var(--mono-wide); }
+
+.form-card { position: absolute; left: 608px; top: 155px; width: 656px; min-height: 461px; box-sizing: border-box; background: var(--orange); border-radius: 10px; padding: 36px 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.form-card h2 { font-size: 40px; line-height: normal; color: #fff; }
+.chips { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.small { font-size: 14px; color: var(--cream); }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--blue); color: var(--cream); font-family: var(--mono-wide); font-size: 13px; text-transform: uppercase; border-radius: 14px; padding: 6px 12px 6px 10px; }
+.chip img { display: block; margin: -1.25px; }
+.line { display: flex; align-items: center; gap: 12px; }
+.word { color: var(--navy); font-size: 22px; line-height: normal; white-space: nowrap; }
+.word.wrap { white-space: normal; max-width: 420px; }
+
+.field { position: relative; display: inline-block; flex-shrink: 0; }
+.field input { width: 100%; height: 46px; background: var(--cream); color: var(--navy); border: 0; border-radius: 12px; padding: 0 16px; font-family: var(--mono-wide); font-size: 15px; outline: none; box-sizing: border-box; transition: box-shadow .15s; }
+.field input:focus { box-shadow: 0 0 0 3px var(--navy); }
+.field input::placeholder { color: #b0705c; opacity: 1; }
+.field.bad input { box-shadow: 0 0 0 3px var(--navy); background: #ffe3d6; }
+.field-msg { position: absolute; right: 10px; top: -11px; z-index: 2; background: var(--navy); color: var(--cream); font-size: 11px; padding: 3px 8px; border-radius: 8px; white-space: nowrap; pointer-events: none; }
+.shake { animation: shake .4s ease; }
+@keyframes shake { 20% { transform: translateX(-7px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(3px) } }
+
+.send { display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: normal; color: var(--navy); background: var(--lime); border: 0; border-radius: 22px; padding: 12px 28px; cursor: pointer; transition: transform .15s, background .2s; }
+.send:hover { background: #bfe063; }
+.send:hover .arrow { transform: translateX(4px); }
+.send:active { transform: scale(.97); }
 .send:disabled { opacity: .6; cursor: default; }
-.ghost { font-size: 20px; color: var(--cream); background: none; border: 2px solid var(--cream); border-radius: 22px; padding: 10px 22px; cursor: pointer; }
-.error { font-family: 'Baby Doll', 'Itim', cursive; font-size: 22px; color: #fff; }
+.arrow { display: block; margin: -1.25px; transition: transform .2s; }
+.ghost { font-size: 22px; line-height: normal; color: var(--cream); background: none; border: 2px solid var(--cream); border-radius: 22px; padding: 10px 26px; cursor: pointer; }
+.ghost:hover { background: rgba(255,244,226,.12); }
+.error { font-size: 13px; color: #fff; max-width: 300px; }
 .mini { position: absolute; right: 16px; bottom: 14px; object-fit: contain; }
-.info { position: absolute; left: 608px; top: 600px; width: 656px; height: 130px; box-sizing: border-box; background: var(--lime); border-radius: 10px; padding: 0 44px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
-.info .small { color: var(--navy); font-size: 20px; }
-.info .hint { font-family: 'Baby Doll', 'Itim', cursive; font-size: 20px; color: var(--navy); }
-.email { font-size: 34px; line-height: 1.1; color: var(--navy); }
+
+/* the sent card: Komo pops up and waves */
+.wave { position: absolute; right: 30px; bottom: 26px; width: 150px; height: 150px; transform-origin: bottom center; }
+.wave img { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: bottom center; }
+.bubble { position: absolute; left: -38px; top: -8px; background: var(--cream); color: var(--navy); font-size: 26px; padding: 2px 14px 4px; border-radius: 16px 16px 4px 16px; }
+
+.info { position: absolute; left: 608px; top: 645px; width: 656px; height: 160px; box-sizing: border-box; background: var(--lime); border-radius: 10px; padding: 0 40px; display: flex; flex-direction: column; justify-content: center; gap: 6px; color: var(--navy); }
+.info-top { font-size: 15px; }
+.email-row { display: flex; align-items: center; gap: 14px; }
+.info .email { font-size: 36px; line-height: normal; color: var(--navy); text-decoration: none; }
+.info .email:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.info .hint { font-size: 14px; }
+.copied { background: var(--navy); color: var(--cream); font-size: 12px; padding: 4px 10px; border-radius: 10px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .strike::after, .box, .pill { transition: none; }
+  .strike::after, .box, .pill, .send, .arrow { transition: none; }
+  .shake { animation: none; }
 }
 
-/* cursor-following hover text */
-.cursor-tag { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; max-width: 320px; background: var(--cream); color: var(--navy); font-size: 22px; line-height: 1.25; padding: 12px 20px; border-radius: 20px 20px 20px 4px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transform-origin: left bottom; }
+/* cursor-following hover text (the Figma "Tag") */
+.cursor-tag { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; width: max-content; max-width: 300px; background: var(--cream); color: var(--navy); font-size: 14px; line-height: 1.35; text-transform: uppercase; padding: 10px 14px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transform-origin: left top; }
 
-.home-link { position: fixed; left: 20px; top: 16px; z-index: 40; color: var(--cream); font-size: 24px; text-decoration: none; padding: 6px 14px; border-radius: 18px; }
+.home-link { position: fixed; left: 20px; top: 16px; z-index: 40; color: var(--cream); font-size: 24px; text-decoration: none; padding: 6px 14px; border-radius: 18px; min-height: 44px; display: inline-flex; align-items: center; box-sizing: border-box; }
 .home-link:hover { background: rgba(255,244,226,.15); }
 
-.info .email { color: var(--navy); text-decoration: none; font-size: 30px; }
 /* phones: one column instead of the scaled-down desktop layout */
-.contact-page.narrow { padding: 68px 8px 28px; }
+.contact-page.narrow { place-items: start center; padding: 68px 8px 28px; }
 .narrow .card { left: 0; top: 0; width: 420px; height: 720px; }
 .narrow .title { left: 24px; top: 24px; font-size: 38px; }
 .narrow .row { left: 24px; width: 372px; height: 56px; }
 .narrow .box { top: 14px; }
-.narrow .label { top: 6px; font-size: 34px; }
-.narrow .face { left: 55px; top: 300px; width: 310px; height: 310px; }
+.narrow .label { top: 8px; font-size: 34px; }
+.narrow .face { left: 55px; top: 300px; transform: scale(.765); transform-origin: 0 0; }
 .narrow .pill-wrap { left: 24px; top: 640px; }
-.narrow .pill { font-size: 17px; padding: 12px 20px; }
-.narrow .popout { left: 20px; top: 700px; width: 380px; }
-.narrow .sticker { display: none; }
-.narrow .form-card { left: 0; top: 0; width: 420px; height: auto; min-height: 640px; padding: 26px 22px 110px; }
+.narrow .pill { font-size: 18px; padding: 12px 20px; }
+.narrow .popout { left: 20px; top: 700px; }
+.narrow .sticker-panel { display: none; }
+.narrow .shell { display: flex; flex-direction: column; gap: 14px; }
+.narrow .form-card, .narrow .info { position: relative; left: 0; top: 0; width: 420px; }
+.narrow .form-card { min-height: 0; padding: 26px 22px 120px; gap: 14px; }
 .narrow .form-card h2 { font-size: 34px; }
 .narrow .line { flex-wrap: wrap; gap: 8px 10px; }
-.narrow .form-card input { width: 100% !important; }
-.narrow .word { white-space: normal; font-size: 24px; }
-.narrow .info { left: 0; top: 724px; width: 420px; height: auto; padding: 18px 22px; }
+.narrow .field { width: 100% !important; }
+.narrow .word { white-space: normal; font-size: 20px; }
+.narrow .info { height: auto; padding: 18px 22px; }
 .narrow .info .email { font-size: 24px; overflow-wrap: anywhere; }
-.narrow .info .hint { font-size: 18px; }
+.narrow .email-row { flex-wrap: wrap; gap: 6px 10px; }
+.narrow .wave { width: 110px; height: 110px; right: 18px; bottom: 16px; }
 .narrow .cursor-tag { display: none; }
-.narrow .home-link, .home-link { min-height: 44px; display: inline-flex; align-items: center; }
