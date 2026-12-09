@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motio
 import { asset } from '../asset'
 import useIsMobile from '../useIsMobile'
 import Stickers from './Stickers'
-import Discuss from './Discuss'
 import './contact.css'
 
 // The whole contact experience from the Figma file ("Finalised one liao"):
@@ -116,6 +115,8 @@ export default function ContactFlow() {
 
   const count = sel.filter(Boolean).length
   const all = count === 3
+  const [showN, setShowN] = useState(0)
+  useEffect(() => { if (all) setShowN((n) => n + 1) }, [all])
   const { label, tag } = copyFor(sel)
   const chosen = OPTIONS.filter((_, i) => sel[i])
   const toggle = (i) => setSel((s) => s.map((v, j) => (j === i ? !v : v)))
@@ -204,7 +205,8 @@ export default function ContactFlow() {
     <motion.div key="checklist" className="stage-step" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
       {/* the pop-out sits behind the card and slides out once all three are ticked */}
       <motion.div className="popout" initial={false} animate={{ y: all ? 0 : -200, opacity: all ? 1 : 0 }} transition={{ type: 'spring', stiffness: 160, damping: 16 }}>
-        <Discuss on={all} />
+        {/* keyed so the clip restarts from the top every time it slides out */}
+        {all && <img key={showN} className="popout-gif" src={asset('contact/discuss.gif')} alt="We have much to discuss." draggable={false} />}
         <div className="popout-caption">WE HAVE MUCH TO DISCUSS.</div>
       </motion.div>
 
@@ -287,7 +289,7 @@ export default function ContactFlow() {
             <motion.div className="wave" initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 12, delay: 0.25 }}>
               <motion.img src={FACES[2]} alt="" draggable={false}
                 animate={{ rotate: [0, -10, 8, -6, 4, 0], y: [0, -8, 0, -4, 0] }} transition={{ duration: 1.2, delay: 0.6, repeat: Infinity, repeatDelay: 1.6 }} />
-              <motion.span className="bubble hand" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 14, delay: 0.7 }}>hi!</motion.span>
+              <motion.span className="wave-bubble hand" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 14, delay: 0.7 }}>hi!</motion.span>
             </motion.div>
           </motion.div>
         )}

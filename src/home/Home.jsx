@@ -77,8 +77,11 @@ function Bubble({ s, reduce, onTick, onDone }) {
   const textY = fy ? 1 - BODY_CY : BODY_CY
   return (
     <motion.div className="bubble" style={{ left: s.cx - bw * tipX + (fx ? 6 : -6), top: s.cy - bh * tipY + (fy ? 8 : -8), width: bw, height: bh, transformOrigin: `${tipX * 100}% ${tipY * 100}%` }}
-      initial={{ opacity: 0, scale: 0.3 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 20 }}>
+      // pops out of the tail: stretches wide and flat, overshoots tall, then settles
+      initial={{ opacity: 0, scaleX: 0, scaleY: 0 }}
+      animate={reduce ? { opacity: 1, scaleX: 1, scaleY: 1 } : { opacity: [0, 1, 1, 1, 1], scaleX: [0, 1.14, 0.93, 1.03, 1], scaleY: [0, 0.8, 1.08, 0.98, 1] }}
+      exit={{ opacity: 0, scaleX: 0.6, scaleY: 0.6, transition: { duration: 0.15 } }}
+      transition={reduce ? { duration: 0 } : { duration: 0.5, times: [0, 0.35, 0.6, 0.8, 1], ease: 'easeOut' }}>
       <img src={asset('home/bubble.webp')} alt="" draggable={false} style={{ transform: `scale(${fx ? -1 : 1}, ${fy ? -1 : 1})` }} />
       <span className="bubble-text hand" style={{ top: `${textY * 100}%`, fontSize: s.fs ?? 27 }}><Typewriter text={s.label} reduce={reduce} onTick={onTick} onDone={onDone} /></span>
     </motion.div>
