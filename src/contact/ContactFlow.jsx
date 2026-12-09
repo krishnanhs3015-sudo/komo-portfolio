@@ -116,7 +116,16 @@ export default function ContactFlow() {
   const count = sel.filter(Boolean).length
   const all = count === 3
   const [showN, setShowN] = useState(0)
-  useEffect(() => { if (all) setShowN((n) => n + 1) }, [all])
+  // the sound plays once each time the pop-out appears, at half volume; it starts from a tick (a click),
+  // so browsers allow it. If public/contact/discuss.mp3 is missing it simply stays silent.
+  const sound = useRef(null)
+  useEffect(() => {
+    if (!all) { sound.current?.pause(); return }
+    setShowN((n) => n + 1)
+    if (!sound.current) { sound.current = new Audio(asset('contact/discuss.mp3')); sound.current.volume = 0.5 }
+    sound.current.currentTime = 0
+    sound.current.play().catch(() => {})
+  }, [all])
   const { label, tag } = copyFor(sel)
   const chosen = OPTIONS.filter((_, i) => sel[i])
   const toggle = (i) => setSel((s) => s.map((v, j) => (j === i ? !v : v)))
